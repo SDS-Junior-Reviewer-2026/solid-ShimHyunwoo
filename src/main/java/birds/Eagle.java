@@ -8,10 +8,12 @@ public class Eagle implements FlyableBird {
         this.numberOfFeathers = initialFeatherCount;
     }
 
+    @Override
     public void fly() {
         this.currentLocation = "in the air";
     }
 
+    @Override
     public void molt() {
         this.numberOfFeathers -= 1;
     }

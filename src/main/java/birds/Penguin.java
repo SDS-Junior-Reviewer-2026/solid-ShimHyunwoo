@@ -8,6 +8,7 @@ public class Penguin implements Bird {
         this.numberOfFeathers = initialFeatherCount;
     }
 
+    @Override
     public void molt() {
         this.numberOfFeathers -= 1;
     }
