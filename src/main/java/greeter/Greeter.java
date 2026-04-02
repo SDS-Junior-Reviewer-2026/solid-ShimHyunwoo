@@ -1,21 +1,20 @@
 package greeter;
 
 public class Greeter {
-    String formality;
+
+    private GreeterString greeterString;
+    private final GreeterFactory greeterFactory;
+
+    public Greeter(GreeterFactory greeterFactory) {
+        this.greeterFactory = greeterFactory;
+    }
+
+    public void setGreeterString(GreeterString greeterString) {
+        this.greeterString = greeterString;
+    }
 
     public String greet() {
-        if (this.formality == "formal") {
-            return "Good evening, sir.";
-        } else if (this.formality == "casual") {
-            return "Sup bro?";
-        } else if (this.formality == "intimate") {
-            return "Hello Darling!";
-        } else {
-            return "Hello.";
-        }
+        return greeterString.greet();
     }
 
-    public void setFormality(String formality) {
-        this.formality = formality;
-    }
 }
