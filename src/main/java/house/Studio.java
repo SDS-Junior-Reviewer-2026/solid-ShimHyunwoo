@@ -8,4 +8,8 @@ public class Studio extends Apartment {
     public void setSquareFootage(int sqft) {
         this.squareFootage = sqft;
     }
+
+    public void upgradeBedroomNumber() {
+        // Studio has no bedrooms to upgrade
+    }
 }
