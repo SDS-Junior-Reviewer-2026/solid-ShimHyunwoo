@@ -2,8 +2,8 @@ package weather;
 
 public class WeatherTracker {
     String currentConditions;
-    Phone phone;
-    Email email;
+    Notifier phone;
+    Notifier email;
 
     public WeatherTracker() {
         phone = new Phone();
