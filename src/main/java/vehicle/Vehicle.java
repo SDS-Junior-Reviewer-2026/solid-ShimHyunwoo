@@ -2,17 +2,16 @@ package vehicle;
 
 public class Vehicle {
 
-    private final int maxFuel;
-    private int remainingFuel;
+    private final int maxFuel; // 최대
+    private int remainingFuel; // 현재
 
     public Vehicle(final int maxFuel) {
         this.maxFuel = maxFuel;
-        remainingFuel = maxFuel;
+        remainingFuel = maxFuel; // 초기는 최대로 연료 세팅
     }
 
-    // this is not a car's responsibility.
-    public void reFuel(){
-        remainingFuel = maxFuel;
+    public void receiveFuel(final int amount) {
+        remainingFuel = Math.min(remainingFuel + amount, maxFuel);
     }
 
     public int getMaxFuel() {
@@ -23,11 +22,10 @@ public class Vehicle {
         return remainingFuel;
     }
 
-    public void setRemainingFuel(final int remainingFuel) {
-        this.remainingFuel = remainingFuel;
+    public void accelerate() {
+        if (remainingFuel > 0) {
+            remainingFuel--;
+        }
     }
 
-    public void accelerate() {
-        remainingFuel--;
-    }
 }
