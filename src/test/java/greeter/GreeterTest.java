@@ -1,32 +1,30 @@
 package greeter;
 
-import greeter.Greeter;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class GreeterTest {
+
+    private final GreeterFactory factory = new GreeterFactory();
+
     @Test
     public void testSaysHello() {
-        Greeter greeter = new Greeter();
-        assertEquals("Hello.", greeter.greet());
+        assertEquals("Hello.", factory.createGreeter(Formality.DEFAULT).greet());
     }
 
     @Test
     public void testSaysHelloFormally() {
-        Greeter greeter = new Greeter();
-        greeter.setFormality("formal");
-        assertEquals("Good evening, sir.", greeter.greet());
+        assertEquals("Good evening, sir.", factory.createGreeter(Formality.FORMAL).greet());
     }
 
     @Test
     public void testSaysHelloCasually() {
-        Greeter greeter = new Greeter();
-        greeter.setFormality("casual");
-        assertEquals("Sup bro?", greeter.greet());
+        assertEquals("Sup bro?", factory.createGreeter(Formality.CASUAL).greet());
     }
 
     @Test
     public void testSaysHelloIntimately() {
-        Greeter greeter = new Greeter();
-        greeter.setFormality("intimate");
-        assertEquals("Hello Darling!", greeter.greet());
+        assertEquals("Hello Darling!", factory.createGreeter(Formality.INTIMATE).greet());
     }
 }
